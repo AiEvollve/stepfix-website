@@ -129,7 +129,7 @@ const facts = () => list([
   `**Services:** ${SERVICES.map((s) => `${t.services.items[s.id].name} (visit charge ${rupee(s.visit)})`).join(', ')}.`,
   `**Pricing:** one fixed visit charge per service, from ${rupee(lowestVisit)}, shown before booking. Parts and labour are quoted after inspection and work starts only after the customer approves the quote. Declining the quote costs only the visit charge.`,
   `**Payment:** after the work is done, by UPI, card, wallet or cash.`,
-  `**Safety:** every professional verifies their identity through DigiLocker (Government of India). Work starts only after a 4-digit start code shown in the customer's app. Chat and calls happen inside the app; phone numbers are not shared.`,
+  `**Safety:** every professional sends a government ID and a selfie, and the StepFix team checks them by hand before the first job. Work starts only after a 4-digit start code shown in the customer's app. Chat and calls happen inside the app; phone numbers are not shared.`,
   `**Tracking:** the customer sees the professional's name, photo and rating, and follows them on a live map.`,
   `**Languages:** ${LANGUAGES.length} Indian languages (${LANGUAGES.join(', ')}).`,
   `**Where:** ${SITE.cities.length ? SITE.cities.join(', ') : 'opening area by area in India; the app shows whether professionals are available nearby'}.`,

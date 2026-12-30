@@ -11,7 +11,7 @@ const en = {
     tag: 'Home services, at your door',
     title: ['Something broke?', 'A verified pro is', 'minutes away.'],
     body: `Plumber, electrician, car mechanic or washroom cleaning. Tell us the problem, see the visit charge up front, and watch your professional arrive on the map.`,
-    facts: [`Visit charge from ${from}`, 'Identity checked with DigiLocker', 'You approve the price first'],
+    facts: [`Visit charge from ${from}`, 'ID checked by our team', 'You approve the price first'],
     eta: 'Arriving in 8 min', verified: 'Identity verified', quote: 'Quote approved',
   },
   strip: [
@@ -41,7 +41,7 @@ const en = {
     items: [
       { t: 'Live tracking on real roads', d: 'See exactly where your professional is on the road and when they will reach your door.' },
       { t: 'No surprise bills', d: 'A fixed visit charge shown before you book, and a written quote you approve before any work begins.' },
-      { t: 'Verified professionals', d: 'Every professional confirms their identity through DigiLocker, the Government of India service, before taking a single job.' },
+      { t: 'Verified professionals', d: 'Every professional sends a government ID and a selfie, and our team checks them by hand before the first job.' },
       { t: 'A start code only you hold', d: 'Work begins only after the professional enters the 4-digit code shown in your app, so the right person is at your door.' },
       { t: 'Chat and clear voice calls', d: 'Talk to your professional inside the app. Neither of you sees the other\u2019s phone number.' },
       { t: 'In your language', d: 'Use the app in 13 Indian languages, from Hindi and Hinglish to Tamil, Bengali and Marathi.' },
@@ -51,7 +51,7 @@ const en = {
   safety: {
     kicker: 'Safety', title: 'Your home, your rules',
     body: 'Letting someone into your home takes trust. These protections are on for every booking.',
-    points: ['Government ID check through DigiLocker for every professional', 'Name, photo and rating shown before they arrive', 'A start code that only you can share', 'Private in-app chat and calls', 'Rate every visit, so quality stays visible', 'Help is one tap away inside the app'],
+    points: ['Government ID and selfie checked by our team for every professional', 'Name, photo and rating shown before they arrive', 'A start code that only you can share', 'Private in-app chat and calls', 'Rate every visit, so quality stays visible', 'Help is one tap away inside the app'],
   },
   partnerBand: { kicker: 'For professionals', title: 'Skilled with your hands? Get steady work near you.', body: `Plumbers, electricians, car mechanics and cleaners earn with StepFix on their own hours and keep ${keep}% of every bill.`, cta: 'Become a partner' },
   faq: {
@@ -60,7 +60,7 @@ const en = {
       { q: 'How much does a visit cost?', a: `Each service has one fixed visit charge, from ${from}, shown before you book. If the job needs parts or extra labour, the professional sends a quote and starts only after you approve it.` },
       { q: 'Can I cancel a booking?', a: 'Yes. Cancelling is free until a professional is on the way. After that a small cancellation fee applies, because they have already started travelling to you.' },
       { q: 'How do I pay?', a: 'Pay after the work is done, by UPI, card, wallet or cash. You get a bill in the app for every booking.' },
-      { q: 'Who are the professionals?', a: 'Independent, experienced professionals. Each one verifies their identity with DigiLocker before they can accept jobs, and every visit is rated by the customer.' },
+      { q: 'Who are the professionals?', a: 'Independent, experienced professionals. Each one sends a government ID and a selfie, which our team checks before they can accept jobs, and every visit is rated by the customer.' },
       { q: 'What if no one accepts my request?', a: 'The app keeps looking and tells you if nobody is free nearby. You are not charged, and you can try again with one tap.' },
       { q: 'Is my phone number shared?', a: 'No. Chat and calls happen inside the app, so your number stays private.' },
       { q: 'Which cities do you serve?', a: SITE.cities.length ? `We currently serve ${SITE.cities.join(', ')}, and we are adding more areas.` : 'We are opening area by area. Download the app and it will show the professionals available near you.' },
@@ -88,15 +88,15 @@ const en = {
       items: [
         { t: 'Download the partner app', d: 'Install StepFix Partner and sign in with your mobile number.' },
         { t: 'Choose your services', d: 'Tell us what work you do and add your vehicle and payout UPI ID.' },
-        { t: 'Verify with DigiLocker', d: 'Confirm your identity with your Aadhaar through DigiLocker. It takes about two minutes and your Aadhaar number is never stored.' },
+        { t: 'Verify your ID', d: 'Send a photo of one government ID (Aadhaar, PAN, driving licence or voter ID) and a selfie from the app. Our team checks it by hand. Your full ID number is never stored.' },
         { t: 'Go online and accept jobs', d: 'Switch online, accept a request, reach the customer, do the work and get paid.' },
       ],
     },
-    need: { title: 'What you need', items: ['A smartphone with internet', 'Aadhaar linked to your mobile number (for DigiLocker)', 'Your own tools for the work you do', 'A UPI ID for payouts'] },
+    need: { title: 'What you need', items: ['A smartphone with internet', 'One government ID: Aadhaar, PAN, driving licence or voter ID', 'Your own tools for the work you do', 'A UPI ID for payouts'] },
     faq: [
       { q: 'Is there a joining fee?', a: 'No. Downloading the app and joining is free.' },
       { q: 'How do I get paid?', a: 'When the customer pays in cash, you keep the cash and the commission is adjusted in your wallet. When they pay online, your share is paid out to your UPI ID. The app shows every job and payout.' },
-      { q: 'Why DigiLocker?', a: 'Customers let you into their homes, so they need to know who is coming. DigiLocker is the Government of India service that confirms your identity safely. Only the last four digits of your Aadhaar are kept.' },
+      { q: 'Why do you check my ID?', a: 'Customers let you into their homes, so they need to know who is coming. Our team compares your ID with your selfie. The ID photo is deleted once the check is done, and only the last four characters of the ID number are kept.' },
       { q: 'Can I refuse a job?', a: 'Yes. You see the details first and accept only the jobs you want.' },
       { q: 'Will I get alerts when the app is closed?', a: 'Yes. While you are online, a new job rings loudly even if the app is closed or the screen is off.' },
     ],
@@ -134,7 +134,7 @@ const en = {
   },
   meta: {
     home: { title: 'StepFix: plumber, electrician, car mechanic and washroom cleaning at your door', description: `Book a verified plumber, electrician, car mechanic or washroom cleaner in minutes. Fixed visit charge from ${from}, live tracking, and you approve the price before work starts.` },
-    partner: { title: 'Earn with StepFix: jobs near you for plumbers, electricians, mechanics and cleaners', description: `Join StepFix as a service professional. Get jobs near you, keep ${keep}% of every bill, work the hours you choose and verify your identity with DigiLocker in minutes.` },
+    partner: { title: 'Earn with StepFix: jobs near you for plumbers, electricians, mechanics and cleaners', description: `Join StepFix as a service professional. Get jobs near you, keep ${keep}% of every bill, work the hours you choose and verify your ID from the app.` },
     about: { title: 'About StepFix: home repairs made simple and fair', description: 'StepFix makes home repairs simple and fair: clear prices for customers, steady work for skilled professionals, in 13 Indian languages.' },
     support: { title: 'Help and support | StepFix', description: 'Answers to common questions about StepFix bookings, prices, payments and safety, and how to reach the team.' },
     service: {
@@ -156,7 +156,7 @@ const hi: Copy = {
     tag: 'घर की सेवाएँ, आपके दरवाज़े पर',
     title: ['कुछ खराब हो गया?', 'भरोसेमंद कारीगर', 'कुछ ही मिनट में।'],
     body: 'प्लंबर, इलेक्ट्रीशियन, कार मैकेनिक या वॉशरूम की सफाई। समस्या बताइए, विज़िट चार्ज पहले देखिए और कारीगर को नक्शे पर आते हुए देखिए।',
-    facts: [`विज़िट चार्ज ${from} से`, 'DigiLocker से पहचान की जाँच', 'दाम पहले आप मंज़ूर करते हैं'],
+    facts: [`विज़िट चार्ज ${from} से`, 'हमारी टीम ID जाँचती है', 'दाम पहले आप मंज़ूर करते हैं'],
     eta: '8 मिनट में पहुँच रहे हैं', verified: 'पहचान जाँची हुई', quote: 'दाम मंज़ूर',
   },
   strip: [
@@ -186,7 +186,7 @@ const hi: Copy = {
     items: [
       { t: 'असली सड़कों पर लाइव ट्रैकिंग', d: 'देखिए कारीगर सड़क पर ठीक कहाँ है और आपके दरवाज़े कब पहुँचेगा।' },
       { t: 'बिल में कोई चौंकाने वाली बात नहीं', d: 'बुकिंग से पहले तय विज़िट चार्ज, और काम से पहले लिखित दाम जो आप मंज़ूर करते हैं।' },
-      { t: 'जाँचे हुए कारीगर', d: 'हर कारीगर पहला काम लेने से पहले भारत सरकार की DigiLocker सेवा से अपनी पहचान की पुष्टि करता है।' },
+      { t: 'जाँचे हुए कारीगर', d: 'हर कारीगर अपनी सरकारी ID और सेल्फ़ी भेजता है, और पहले काम से पहले हमारी टीम उसे खुद जाँचती है।' },
       { t: 'शुरुआत का कोड सिर्फ आपके पास', d: 'काम तभी शुरू होता है जब कारीगर आपके ऐप में दिखा 4 अंकों का कोड डाले, ताकि सही व्यक्ति ही आपके दरवाज़े पर हो।' },
       { t: 'चैट और साफ़ आवाज़ वाली कॉल', d: 'कारीगर से ऐप के अंदर बात कीजिए। दोनों को एक-दूसरे का नंबर नहीं दिखता।' },
       { t: 'आपकी भाषा में', d: 'ऐप 13 भारतीय भाषाओं में चलता है: हिन्दी, हिंग्लिश, तमिल, बांग्ला, मराठी और अन्य।' },
@@ -196,7 +196,7 @@ const hi: Copy = {
   safety: {
     kicker: 'सुरक्षा', title: 'आपका घर, आपके नियम',
     body: 'किसी को घर में आने देना भरोसे की बात है। ये सुरक्षा हर बुकिंग पर चालू रहती है।',
-    points: ['हर कारीगर की DigiLocker से सरकारी पहचान जाँच', 'पहुँचने से पहले नाम, फोटो और रेटिंग', 'शुरुआत का कोड जो सिर्फ आप बता सकते हैं', 'ऐप के अंदर निजी चैट और कॉल', 'हर विज़िट को रेट कीजिए, ताकि गुणवत्ता दिखती रहे', 'ऐप में मदद एक टैप दूर'],
+    points: ['हर कारीगर की सरकारी ID और सेल्फ़ी की जाँच हमारी टीम करती है', 'पहुँचने से पहले नाम, फोटो और रेटिंग', 'शुरुआत का कोड जो सिर्फ आप बता सकते हैं', 'ऐप के अंदर निजी चैट और कॉल', 'हर विज़िट को रेट कीजिए, ताकि गुणवत्ता दिखती रहे', 'ऐप में मदद एक टैप दूर'],
   },
   partnerBand: { kicker: 'प्रोफेशनल के लिए', title: 'हाथ का हुनर है? अपने पास ही लगातार काम पाइए।', body: `प्लंबर, इलेक्ट्रीशियन, कार मैकेनिक और सफाई कर्मी StepFix पर अपने समय पर कमाते हैं और हर बिल का ${keep}% अपने पास रखते हैं।`, cta: 'पार्टनर बनिए' },
   faq: {
@@ -205,7 +205,7 @@ const hi: Copy = {
       { q: 'एक विज़िट का कितना खर्च है?', a: `हर सेवा का एक तय विज़िट चार्ज है, ${from} से, जो बुकिंग से पहले दिखता है। सामान या ज़्यादा मेहनत लगे तो कारीगर दाम भेजता है और आपकी मंज़ूरी के बाद ही शुरू करता है।` },
       { q: 'क्या मैं बुकिंग रद्द कर सकता हूँ?', a: 'हाँ। जब तक कारीगर रास्ते में नहीं है, रद्द करना मुफ़्त है। उसके बाद थोड़ा रद्द शुल्क लगता है, क्योंकि वह आपकी ओर निकल चुका होता है।' },
       { q: 'भुगतान कैसे करें?', a: 'काम पूरा होने के बाद UPI, कार्ड, वॉलेट या नकद से। हर बुकिंग का बिल ऐप में मिलता है।' },
-      { q: 'कारीगर कौन हैं?', a: 'स्वतंत्र, अनुभवी कारीगर। हर एक काम लेने से पहले DigiLocker से अपनी पहचान की पुष्टि करता है, और हर विज़िट को ग्राहक रेट करता है।' },
+      { q: 'कारीगर कौन हैं?', a: 'स्वतंत्र, अनुभवी कारीगर। हर एक अपनी सरकारी ID और सेल्फ़ी भेजता है, जिसे काम लेने से पहले हमारी टीम जाँचती है, और हर विज़िट को ग्राहक रेट करता है।' },
       { q: 'अगर कोई रिक्वेस्ट स्वीकार न करे?', a: 'ऐप खोजता रहता है और बता देता है अगर पास में कोई खाली नहीं है। आपसे कोई पैसा नहीं लिया जाता, और आप एक टैप में दोबारा कोशिश कर सकते हैं।' },
       { q: 'क्या मेरा फोन नंबर साझा होता है?', a: 'नहीं। चैट और कॉल ऐप के अंदर होती हैं, इसलिए आपका नंबर निजी रहता है।' },
       { q: 'आप किन शहरों में हैं?', a: SITE.cities.length ? `अभी हम ${SITE.cities.join(', ')} में सेवा देते हैं और नए इलाके जोड़ रहे हैं।` : 'हम इलाका-दर-इलाका शुरू कर रहे हैं। ऐप डाउनलोड कीजिए, वह आपके पास उपलब्ध कारीगर दिखा देगा।' },
@@ -233,15 +233,15 @@ const hi: Copy = {
       items: [
         { t: 'पार्टनर ऐप डाउनलोड कीजिए', d: 'StepFix Partner इंस्टॉल कीजिए और मोबाइल नंबर से साइन इन कीजिए।' },
         { t: 'अपनी सेवाएँ चुनिए', d: 'बताइए आप कौन सा काम करते हैं, और अपना वाहन व भुगतान का UPI ID जोड़िए।' },
-        { t: 'DigiLocker से पहचान', d: 'DigiLocker से आधार द्वारा अपनी पहचान की पुष्टि कीजिए। लगभग दो मिनट लगते हैं और आपका आधार नंबर कभी सेव नहीं होता।' },
+        { t: 'ID की जाँच', d: 'ऐप से किसी एक सरकारी ID (आधार, PAN, ड्राइविंग लाइसेंस या वोटर ID) की फ़ोटो और अपनी सेल्फ़ी भेजिए। हमारी टीम उसे खुद जाँचती है। आपका पूरा ID नंबर कभी सेव नहीं होता।' },
         { t: 'ऑनलाइन होकर काम लीजिए', d: 'ऑनलाइन होइए, रिक्वेस्ट स्वीकार कीजिए, ग्राहक तक पहुँचिए, काम कीजिए और भुगतान पाइए।' },
       ],
     },
-    need: { title: 'क्या चाहिए', items: ['इंटरनेट वाला स्मार्टफोन', 'मोबाइल नंबर से जुड़ा आधार (DigiLocker के लिए)', 'अपने काम के औज़ार', 'भुगतान के लिए UPI ID'] },
+    need: { title: 'क्या चाहिए', items: ['इंटरनेट वाला स्मार्टफोन', 'कोई एक सरकारी ID: आधार, PAN, ड्राइविंग लाइसेंस या वोटर ID', 'अपने काम के औज़ार', 'भुगतान के लिए UPI ID'] },
     faq: [
       { q: 'क्या जुड़ने का कोई शुल्क है?', a: 'नहीं। ऐप डाउनलोड करना और जुड़ना मुफ़्त है।' },
       { q: 'भुगतान कैसे मिलता है?', a: 'ग्राहक नकद दे तो नकद आपके पास रहता है और कमीशन आपके वॉलेट में समायोजित होता है। ऑनलाइन भुगतान पर आपका हिस्सा आपके UPI ID पर भेजा जाता है। ऐप में हर काम और भुगतान दिखता है।' },
-      { q: 'DigiLocker क्यों?', a: 'ग्राहक आपको अपने घर में आने देते हैं, इसलिए उन्हें पता होना चाहिए कौन आ रहा है। DigiLocker भारत सरकार की सेवा है जो आपकी पहचान सुरक्षित तरीके से पक्की करती है। आधार के सिर्फ आख़िरी चार अंक रखे जाते हैं।' },
+      { q: 'ID की जाँच क्यों?', a: 'ग्राहक आपको अपने घर में आने देते हैं, इसलिए उन्हें पता होना चाहिए कौन आ रहा है। हमारी टीम आपकी ID को आपकी सेल्फ़ी से मिलाती है। जाँच पूरी होते ही ID की फ़ोटो हटा दी जाती है, और ID नंबर के सिर्फ आख़िरी चार अक्षर रखे जाते हैं।' },
       { q: 'क्या मैं काम मना कर सकता हूँ?', a: 'हाँ। आप पहले जानकारी देखते हैं और सिर्फ वही काम लेते हैं जो आप चाहते हैं।' },
       { q: 'क्या ऐप बंद होने पर भी अलर्ट आएगा?', a: 'हाँ। ऑनलाइन रहते हुए नया काम तेज़ आवाज़ में बजता है, ऐप बंद हो या स्क्रीन बंद हो तब भी।' },
     ],
@@ -279,7 +279,7 @@ const hi: Copy = {
   },
   meta: {
     home: { title: 'StepFix: प्लंबर, इलेक्ट्रीशियन, कार मैकेनिक और वॉशरूम सफाई आपके दरवाज़े पर', description: `कुछ ही मिनट में जाँचा हुआ प्लंबर, इलेक्ट्रीशियन, कार मैकेनिक या सफाई कर्मी बुक कीजिए। तय विज़िट चार्ज ${from} से, लाइव ट्रैकिंग, और काम से पहले दाम आप मंज़ूर करते हैं।` },
-    partner: { title: 'StepFix के साथ कमाइए: प्लंबर, इलेक्ट्रीशियन, मैकेनिक और सफाई कर्मियों के लिए पास में काम', description: `StepFix पार्टनर बनिए। अपने पास काम पाइए, हर बिल का ${keep}% रखिए, अपने समय पर काम कीजिए और DigiLocker से कुछ मिनट में पहचान की पुष्टि कीजिए।` },
+    partner: { title: 'StepFix के साथ कमाइए: प्लंबर, इलेक्ट्रीशियन, मैकेनिक और सफाई कर्मियों के लिए पास में काम', description: `StepFix पार्टनर बनिए। अपने पास काम पाइए, हर बिल का ${keep}% रखिए, अपने समय पर काम कीजिए और ऐप से ही अपनी ID की जाँच कराइए।` },
     about: { title: 'StepFix के बारे में: घर की मरम्मत आसान और ईमानदार', description: 'StepFix घर की मरम्मत को आसान और ईमानदार बनाता है: ग्राहकों के लिए साफ़ दाम, कारीगरों के लिए लगातार काम, 13 भारतीय भाषाओं में।' },
     support: { title: 'सहायता | StepFix', description: 'StepFix की बुकिंग, दाम, भुगतान और सुरक्षा से जुड़े आम सवालों के जवाब, और टीम से संपर्क का तरीका।' },
     service: {

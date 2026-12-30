@@ -32,7 +32,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'delete', LegalDoc> = {
         'A bill for every booking is kept in the app.',
       ]],
       ['For service professionals', [
-        'You must verify your identity through DigiLocker before accepting jobs.',
+        'You must verify your identity before accepting jobs, by sending a photo of a government ID and a selfie for our team to check.',
         `StepFix keeps a commission of ${SITE.commissionPct}% of each bill. The rest is your earning.`,
         'You choose when to be online and which jobs to accept. Treat customers and their homes with respect.',
         'Accounts can be paused or closed for fraud, unsafe behaviour or repeated poor ratings.',
@@ -60,7 +60,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'delete', LegalDoc> = {
       ]],
       ['What we collect from service professionals', [
         'Your name, mobile number, photo, the services you offer, vehicle details and payout UPI ID.',
-        'Identity details confirmed through DigiLocker: name, date of birth, gender and the last four digits of your Aadhaar. The full Aadhaar number is never stored.',
+        'Identity details you send for the check: your name, date of birth, which government ID you used, and the last four characters of its number. The full ID number is never stored. The photo of your ID and your selfie are seen only by our verification team; the ID photo is deleted once the check is decided, and on approval the selfie becomes your profile photo.',
         'Your location while you are online, so nearby jobs can be offered to you and customers can see you arrive. Location is not collected when you are offline.',
         'Your jobs, earnings, payouts and ratings.',
       ]],
