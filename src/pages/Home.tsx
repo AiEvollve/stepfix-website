@@ -1,8 +1,8 @@
 import { ArrowRight, BadgeCheck, Check, Clock, KeyRound, Languages, MapPinned, MessageCircle, ReceiptText, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Backdrop, Count, Faq, Marquee, Phone, Photo, Section, ServiceBadge, StoreButtons } from '../components/ui';
+import { Backdrop, L, Count, Faq, Marquee, Phone, Photo, Section, ServiceBadge, StoreButtons } from '../components/ui';
 import { useApp } from '../lib/app';
+import { servicePath } from '../lib/seo';
 import { LANGUAGES, PHOTO, SERVICES, rupee } from '../lib/site';
 
 const STEP_SCREENS = ['/screens/report.jpg', '/screens/accepted.jpg', '/screens/tracking.jpg', '/screens/quote.jpg'];
@@ -67,10 +67,11 @@ export default function Home() {
                   <ServiceBadge id={s.id} size={60} />
                   <div className="price"><small>{t.services.visit}</small><b>{rupee(s.visit)}</b></div>
                 </div>
-                <h3>{c.name}</h3>
+                <h3><L to={servicePath(s.id)}>{c.name}</L></h3>
                 <p>{c.line}</p>
                 <span className="mini">{t.services.popular}</span>
                 <ul className="tags">{c.jobs.map((j) => <li key={j}>{j}</li>)}</ul>
+                <L className="more" to={servicePath(s.id)} aria-label={`${c.name}: ${t.servicePage.details}`}>{t.servicePage.details}<ArrowRight size={16} aria-hidden="true" /></L>
               </article>
             );
           })}
@@ -140,7 +141,7 @@ export default function Home() {
               <span className="kicker">{t.partnerBand.kicker}</span>
               <h2>{t.partnerBand.title}</h2>
               <p>{t.partnerBand.body}</p>
-              <Link className="btn lime" to="/partner">{t.partnerBand.cta}<ArrowRight size={18} /></Link>
+              <L className="btn lime" to="/partner">{t.partnerBand.cta}<ArrowRight size={18} /></L>
             </div>
             <div className="band-art"><Photo src="/photos/partner.jpg" alt={t.alt.partner} ratio="3 / 4" position="center 20%" /><Phone src="/screens/p-offer.jpg" alt="" /></div>
           </div>

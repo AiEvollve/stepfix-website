@@ -55,6 +55,18 @@ All optional; the site works with everything empty. Set these in `.env` (see `.e
 
 Visit charges are in `src/lib/site.ts` and must match `backend/src/catalog.ts`. All wording is in `src/lib/copy.ts`.
 
+## Search engines and AI assistants
+
+- **Two languages, two addresses.** English lives at `/partner`, Hindi at `/hi/partner`. Each page names its other-language version, so search engines show the right one. Legal pages are English only.
+- **One page per service**: `/services/plumber`, `/services/electrician`, `/services/car-mechanic`, `/services/washroom-cleaning` (and the same under `/hi`).
+- **Structured data** on every page, built from the words the page shows: the organisation, each service with its visit charge in rupees, the questions and answers, and breadcrumbs. No ratings or reviews are claimed.
+- **Share tags** (title, description and image) for WhatsApp, Facebook, X and LinkedIn.
+- **`sitemap.xml`** with both languages (written once `VITE_SITE_URL` is set) and a **`robots.txt`** that welcomes search and AI crawlers.
+- **For AI assistants**: `llms.txt`, `llms-full.txt` and a Markdown copy of every English page (for example `/services/plumber.md`).
+- Optional keys in `.env`: `VITE_GA_ID`, `VITE_GOOGLE_SITE_VERIFICATION`, `VITE_BING_SITE_VERIFICATION`, `VITE_SOCIAL_LINKS`. If you turn on Google Analytics, add it to the privacy policy first.
+
+All of this comes from `src/lib/seo.ts` and `scripts/prerender.mjs`.
+
 ## Deployment
 
 `npm run build` writes a fully static site to `dist/`. Host it on Vercel, Netlify, Cloudflare Pages or any web server; no server code is needed. Serve `404.html` for unknown paths.

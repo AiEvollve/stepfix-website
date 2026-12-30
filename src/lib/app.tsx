@@ -1,36 +1,41 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { COPY, type Copy, type Lang } from './copy';
-import { metaFor } from './site';
+import { baseOf, langOf, localize, metaFor, pageFor } from './seo';
 
-interface Ctx { lang: Lang; t: Copy; toggleLang: () => void; theme: 'light' | 'dark'; toggleTheme: () => void }
-const AppCtx = createContext<Ctx>({ lang: 'en', t: COPY.en, toggleLang: () => {}, theme: 'light', toggleTheme: () => {} });
+interface Ctx { lang: Lang; t: Copy; /** Turns "/partner" into the address for the language being read. */ href: (to: string) => string; /** This same page in the other language. */ other: string; theme: 'light' | 'dark'; toggleTheme: () => void }
+const AppCtx = createContext<Ctx>({ lang: 'en', t: COPY.en, href: (to) => to, other: '/hi', theme: 'light', toggleTheme: () => {} });
 export const useApp = () => useContext(AppCtx);
 
 /**
- * Language and light/dark choice for the whole site. Pages are built in English so search engines read them;
- * a visitor who chose Hindi before gets Hindi as soon as the page wakes up.
+ * Language and light/dark choice for the whole site. The language comes from the address: /partner is English
+ * and /hi/partner is Hindi, so each language is a real page that search engines and AI assistants can read.
  */
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>('en');
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const { pathname, hash } = useLocation();
+  const lang = langOf(pathname);
 
   useEffect(() => {
-    try { if (localStorage.getItem('stepfix.lang') === 'hi') setLang('hi'); } catch { /* private mode */ }
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   }, []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  useEffect(() => { document.title = metaFor(pathname).title; }, [pathname]);
+  useEffect(() => {
+    const m = metaFor(pathname);
+    document.title = m.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', m.description);
+  }, [pathname]);
   // A link to a section scrolls to it; a new page starts at the top.
   useEffect(() => {
     if (hash) { const el = document.getElementById(hash.slice(1)); if (el) { el.scrollIntoView(); return; } }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
 
-  const toggleLang = useCallback(() => setLang((l) => { const n = l === 'en' ? 'hi' : 'en'; try { localStorage.setItem('stepfix.lang', n); } catch { /* ignore */ } return n; }), []);
+  const href = useCallback((to: string) => localize(to, lang), [lang]);
+  // Pages that exist only in English (the legal ones) send a Hindi reader to the Hindi home page.
+  const other = lang === 'hi' ? baseOf(pathname) : pageFor(pathname)?.both === false ? '/hi' : localize(baseOf(pathname), 'hi');
   const toggleTheme = useCallback(() => setTheme((c) => { const n = c === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('stepfix.theme', n); } catch { /* ignore */ } return n; }), []);
-  const value = useMemo(() => ({ lang, t: COPY[lang], toggleLang, theme, toggleTheme }), [lang, theme, toggleLang, toggleTheme]);
+  const value = useMemo(() => ({ lang, t: COPY[lang], href, other, theme, toggleTheme }), [lang, href, other, theme, toggleTheme]);
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }
 

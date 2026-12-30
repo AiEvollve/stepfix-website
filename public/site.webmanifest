@@ -1,0 +1,11 @@
+{
+  "name": "StepFix",
+  "short_name": "StepFix",
+  "description": "Verified plumber, electrician, car mechanic and washroom cleaning at your door.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
+  "lang": "en-IN",
+  "icons": [{ "src": "/logo.png", "sizes": "256x256", "type": "image/png" }]
+}

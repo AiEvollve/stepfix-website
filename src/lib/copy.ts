@@ -119,6 +119,31 @@ const en = {
   },
   footer: { line: 'Verified home service professionals at your door.', company: 'Company', product: 'Product', legal: 'Legal', terms: 'Terms of use', privacy: 'Privacy policy', del: 'Delete account', rights: 'All rights reserved.', made: 'Made in India' },
   alt: { plumber: 'A plumber fixing a kitchen tap', electrician: 'An electrician repairing a wall switch', car_mechanic: 'A mechanic checking a car engine on the street', washroom_cleaner: 'A cleaner wiping a washroom basin', door: 'A customer opening her door to a service professional', partner: 'A service professional with his tool bag and scooter', sofa: 'A customer booking a service from her sofa' },
+  servicePage: {
+    home: 'Home', services: 'Services', visit: 'Visit charge', time: 'Typical time on site', estimate: 'Typical parts and labour', mins: 'min',
+    includes: 'What we fix', priceTitle: 'How the price works',
+    price: ['You see the fixed visit charge before you book.', 'The professional inspects the problem and sends a written quote in the app.', 'Work starts only after you approve the quote. If you decline, you pay only the visit charge.', 'Pay after the work is done, by UPI, card, wallet or cash.'],
+    estimateNote: 'The estimate is a typical range shown in the app. Your final price is the quote you approve.',
+    other: 'Other services', details: 'See details',
+    items: {
+      plumber: { h1: 'Plumber at your door', about: 'Book a verified plumber for leaks, blocked drains, flush and tank problems, low water pressure, motors and new fittings. You see the visit charge up front and approve the quote before any work starts.', faq: [{ q: 'How fast can a plumber reach me?', a: 'Your request goes to verified plumbers near you. As soon as one accepts, you see their name, photo and rating, and you can follow them on the map until they arrive.' }, { q: 'Does the plumber bring parts?', a: 'The service report tells the plumber what tools and common parts to bring, such as washers, seals and tape. Any parts used are listed in the quote for you to approve.' }] },
+      electrician: { h1: 'Electrician at your door', about: 'Book a verified electrician when a room has no power, the MCB keeps tripping, a switch or socket has failed, a fan needs repair or a board is sparking, and for new fittings. Fixed visit charge, and a quote you approve first.', faq: [{ q: 'Is it safe to wait if a board is sparking?', a: 'Switch off the main supply if you can do so safely, keep away from the board, and book an electrician. Mention sparking in the booking so the report marks it clearly.' }, { q: 'Can the electrician install new fans and lights?', a: 'Yes. Choose new fitting when you book and describe what needs to be installed. The electrician quotes for labour and any material before starting.' }] },
+      car_mechanic: { h1: 'Car mechanic where your car is parked', about: 'A verified mechanic comes to your home, office or the roadside when your car will not start, the battery is down, a tyre is flat, the engine overheats, there is a strange noise or the brakes need checking.', faq: [{ q: 'Does the mechanic come to my location?', a: 'Yes. Pin the place where the car is parked when you book, and the mechanic travels to you. You can follow them on the map.' }, { q: 'What if the car needs a workshop?', a: 'The mechanic checks the car and tells you what is needed. If it cannot be fixed on the spot, you pay only the visit charge and decide what to do next.' }] },
+      washroom_cleaner: { h1: 'Washroom deep cleaning at home', about: 'Book a verified cleaner for deep cleaning of one or more washrooms: hard water stains, tiles and grout, toilet descaling and bad odour. Fixed visit charge, and a quote you approve first.', faq: [{ q: 'Does the cleaner bring cleaning material?', a: 'Yes. The cleaner brings the chemicals and tools needed. Their cost is listed in the quote for you to approve before the work starts.' }, { q: 'Can I book more than one washroom?', a: 'Yes. Choose more than one washroom when you book and say how many. The quote covers all of them.' }] },
+    },
+  },
+  meta: {
+    home: { title: 'StepFix: plumber, electrician, car mechanic and washroom cleaning at your door', description: `Book a verified plumber, electrician, car mechanic or washroom cleaner in minutes. Fixed visit charge from ${from}, live tracking, and you approve the price before work starts.` },
+    partner: { title: 'Earn with StepFix: jobs near you for plumbers, electricians, mechanics and cleaners', description: `Join StepFix as a service professional. Get jobs near you, keep ${keep}% of every bill, work the hours you choose and verify your identity with DigiLocker in minutes.` },
+    about: { title: 'About StepFix: home repairs made simple and fair', description: 'StepFix makes home repairs simple and fair: clear prices for customers, steady work for skilled professionals, in 13 Indian languages.' },
+    support: { title: 'Help and support | StepFix', description: 'Answers to common questions about StepFix bookings, prices, payments and safety, and how to reach the team.' },
+    service: {
+      plumber: { title: 'Plumber at home: leaks, blocked drains and fittings | StepFix', description: 'Book a verified plumber at your door. Fixed visit charge of ₹149, live tracking, and a quote you approve before work starts.' },
+      electrician: { title: 'Electrician at home: power, MCB, switches and fans | StepFix', description: 'Book a verified electrician at your door. Fixed visit charge of ₹149, live tracking, and a quote you approve before work starts.' },
+      car_mechanic: { title: 'Car mechanic at your location: battery, tyre and breakdown | StepFix', description: 'A verified car mechanic comes to where your car is parked. Fixed visit charge of ₹249, live tracking, and a quote you approve first.' },
+      washroom_cleaner: { title: 'Washroom deep cleaning at home | StepFix', description: 'Book verified washroom deep cleaning at home. Fixed visit charge of ₹99, and a quote you approve before work starts.' },
+    },
+  },
   notFound: { title: 'This page does not exist', body: 'The link may be old or mistyped.', home: 'Go to the home page' },
 };
 
@@ -239,6 +264,31 @@ const hi: Copy = {
   },
   footer: { line: 'जाँचे हुए कारीगर, आपके दरवाज़े पर।', company: 'कंपनी', product: 'प्रोडक्ट', legal: 'कानूनी', terms: 'उपयोग की शर्तें', privacy: 'गोपनीयता नीति', del: 'अकाउंट हटाएँ', rights: 'सर्वाधिकार सुरक्षित।', made: 'भारत में बना' },
   alt: { plumber: 'रसोई का नल ठीक करता प्लंबर', electrician: 'दीवार का स्विच ठीक करता इलेक्ट्रीशियन', car_mechanic: 'सड़क पर कार का इंजन जाँचता मैकेनिक', washroom_cleaner: 'वॉशरूम का बेसिन साफ़ करता सफाई कर्मी', door: 'कारीगर के लिए दरवाज़ा खोलती ग्राहक', partner: 'औज़ारों के बैग और स्कूटर के साथ कारीगर', sofa: 'सोफ़े से सेवा बुक करती ग्राहक' },
+  servicePage: {
+    home: 'होम', services: 'सेवाएँ', visit: 'विज़िट चार्ज', time: 'आम तौर पर लगने वाला समय', estimate: 'सामान और मेहनत का आम खर्च', mins: 'मिनट',
+    includes: 'हम क्या ठीक करते हैं', priceTitle: 'दाम कैसे तय होता है',
+    price: ['बुकिंग से पहले आपको तय विज़िट चार्ज दिखता है।', 'कारीगर समस्या देखकर ऐप में लिखित दाम भेजता है।', 'काम तभी शुरू होता है जब आप दाम मंज़ूर करें। नामंज़ूर करने पर सिर्फ विज़िट चार्ज देना होता है।', 'काम पूरा होने के बाद UPI, कार्ड, वॉलेट या नकद से भुगतान कीजिए।'],
+    estimateNote: 'यह अनुमान ऐप में दिखने वाली आम सीमा है। आपका अंतिम दाम वही है जो आप मंज़ूर करते हैं।',
+    other: 'अन्य सेवाएँ', details: 'जानकारी देखें',
+    items: {
+      plumber: { h1: 'प्लंबर आपके दरवाज़े पर', about: 'लीकेज, जाम नाली, फ्लश और टंकी की समस्या, पानी के कम प्रेशर, मोटर और नई फिटिंग के लिए जाँचा हुआ प्लंबर बुक कीजिए। विज़िट चार्ज पहले दिखता है और काम से पहले दाम आप मंज़ूर करते हैं।', faq: [{ q: 'प्लंबर कितनी जल्दी पहुँचेगा?', a: 'आपकी रिक्वेस्ट पास के जाँचे हुए प्लंबरों को जाती है। जैसे ही कोई स्वीकार करता है, आपको उसका नाम, फोटो और रेटिंग दिखती है और आप उसे नक्शे पर आते देख सकते हैं।' }, { q: 'क्या प्लंबर सामान साथ लाता है?', a: 'सर्विस रिपोर्ट प्लंबर को बताती है कि कौन से औज़ार और आम सामान लाना है, जैसे वॉशर, सील और टेप। जो सामान लगेगा वह दाम में लिखा होता है, जिसे आप मंज़ूर करते हैं।' }] },
+      electrician: { h1: 'इलेक्ट्रीशियन आपके दरवाज़े पर', about: 'कमरे में बिजली न हो, MCB बार-बार गिरे, स्विच या सॉकेट खराब हो, पंखा ठीक कराना हो, बोर्ड से चिंगारी निकले या नई फिटिंग लगवानी हो, तो जाँचा हुआ इलेक्ट्रीशियन बुक कीजिए। तय विज़िट चार्ज, और दाम पहले आप मंज़ूर करते हैं।', faq: [{ q: 'बोर्ड से चिंगारी निकल रही हो तो क्या करें?', a: 'अगर सुरक्षित हो तो मेन सप्लाई बंद कर दीजिए, बोर्ड से दूर रहिए और इलेक्ट्रीशियन बुक कीजिए। बुकिंग में चिंगारी की बात लिखिए ताकि रिपोर्ट में साफ़ दिखे।' }, { q: 'क्या इलेक्ट्रीशियन नए पंखे और लाइट लगा सकता है?', a: 'हाँ। बुकिंग में नई फिटिंग चुनिए और बताइए क्या लगाना है। इलेक्ट्रीशियन शुरू करने से पहले मेहनत और सामान का दाम बताता है।' }] },
+      car_mechanic: { h1: 'कार मैकेनिक वहीं, जहाँ कार खड़ी है', about: 'कार स्टार्ट न हो, बैटरी डाउन हो, टायर पंक्चर हो, इंजन गरम हो, अजीब आवाज़ आए या ब्रेक की जाँच करानी हो, तो जाँचा हुआ मैकेनिक आपके घर, दफ़्तर या सड़क किनारे आता है।', faq: [{ q: 'क्या मैकेनिक मेरी जगह पर आता है?', a: 'हाँ। बुकिंग के समय वह जगह पिन कीजिए जहाँ कार खड़ी है, मैकेनिक वहीं आता है। आप उसे नक्शे पर आते देख सकते हैं।' }, { q: 'अगर कार को वर्कशॉप ले जाना पड़े?', a: 'मैकेनिक कार देखकर बताता है कि क्या ज़रूरी है। अगर मौके पर ठीक न हो सके तो आप सिर्फ विज़िट चार्ज देते हैं और आगे का फ़ैसला खुद करते हैं।' }] },
+      washroom_cleaner: { h1: 'घर पर वॉशरूम की गहरी सफाई', about: 'एक या ज़्यादा वॉशरूम की गहरी सफाई के लिए जाँचा हुआ सफाई कर्मी बुक कीजिए: खारे पानी के दाग, टाइल और जोड़, टॉयलेट की सफाई और बदबू। तय विज़िट चार्ज, और दाम पहले आप मंज़ूर करते हैं।', faq: [{ q: 'क्या सफाई कर्मी सफाई का सामान लाता है?', a: 'हाँ। ज़रूरी केमिकल और औज़ार वह साथ लाता है। उनका खर्च दाम में लिखा होता है, जिसे आप काम से पहले मंज़ूर करते हैं।' }, { q: 'क्या एक से ज़्यादा वॉशरूम बुक कर सकते हैं?', a: 'हाँ। बुकिंग में एक से ज़्यादा वॉशरूम चुनिए और संख्या बताइए। दाम में सभी शामिल होते हैं।' }] },
+    },
+  },
+  meta: {
+    home: { title: 'StepFix: प्लंबर, इलेक्ट्रीशियन, कार मैकेनिक और वॉशरूम सफाई आपके दरवाज़े पर', description: `कुछ ही मिनट में जाँचा हुआ प्लंबर, इलेक्ट्रीशियन, कार मैकेनिक या सफाई कर्मी बुक कीजिए। तय विज़िट चार्ज ${from} से, लाइव ट्रैकिंग, और काम से पहले दाम आप मंज़ूर करते हैं।` },
+    partner: { title: 'StepFix के साथ कमाइए: प्लंबर, इलेक्ट्रीशियन, मैकेनिक और सफाई कर्मियों के लिए पास में काम', description: `StepFix पार्टनर बनिए। अपने पास काम पाइए, हर बिल का ${keep}% रखिए, अपने समय पर काम कीजिए और DigiLocker से कुछ मिनट में पहचान की पुष्टि कीजिए।` },
+    about: { title: 'StepFix के बारे में: घर की मरम्मत आसान और ईमानदार', description: 'StepFix घर की मरम्मत को आसान और ईमानदार बनाता है: ग्राहकों के लिए साफ़ दाम, कारीगरों के लिए लगातार काम, 13 भारतीय भाषाओं में।' },
+    support: { title: 'सहायता | StepFix', description: 'StepFix की बुकिंग, दाम, भुगतान और सुरक्षा से जुड़े आम सवालों के जवाब, और टीम से संपर्क का तरीका।' },
+    service: {
+      plumber: { title: 'घर पर प्लंबर: लीकेज, जाम नाली और फिटिंग | StepFix', description: 'जाँचा हुआ प्लंबर अपने दरवाज़े पर बुलाइए। तय विज़िट चार्ज ₹149, लाइव ट्रैकिंग, और काम से पहले दाम आप मंज़ूर करते हैं।' },
+      electrician: { title: 'घर पर इलेक्ट्रीशियन: बिजली, MCB, स्विच और पंखा | StepFix', description: 'जाँचा हुआ इलेक्ट्रीशियन अपने दरवाज़े पर बुलाइए। तय विज़िट चार्ज ₹149, लाइव ट्रैकिंग, और काम से पहले दाम आप मंज़ूर करते हैं।' },
+      car_mechanic: { title: 'आपकी जगह पर कार मैकेनिक: बैटरी, टायर और ब्रेकडाउन | StepFix', description: 'जाँचा हुआ कार मैकेनिक वहीं आता है जहाँ कार खड़ी है। तय विज़िट चार्ज ₹249, लाइव ट्रैकिंग, और दाम पहले आप मंज़ूर करते हैं।' },
+      washroom_cleaner: { title: 'घर पर वॉशरूम की गहरी सफाई | StepFix', description: 'घर पर जाँची हुई वॉशरूम गहरी सफाई बुक कीजिए। तय विज़िट चार्ज ₹99, और काम से पहले दाम आप मंज़ूर करते हैं।' },
+    },
+  },
   notFound: { title: 'यह पेज मौजूद नहीं है', body: 'लिंक पुराना या गलत हो सकता है।', home: 'होम पेज पर जाएँ' },
 };
 

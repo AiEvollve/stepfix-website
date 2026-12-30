@@ -1,15 +1,22 @@
 import { ArrowRight, ChevronDown, Menu, Moon, Smartphone, Sun, X } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, type LinkProps } from 'react-router-dom';
 import { useApp } from '../lib/app';
-import { SITE, serviceOf } from '../lib/site';
+import { baseOf, servicePath } from '../lib/seo';
+import { SERVICES, SITE, serviceOf } from '../lib/site';
 import { ServiceGlyph } from './glyph';
 
+/** A link to another page of the site that stays in the language being read ("/about" becomes "/hi/about" in Hindi). */
+export function L({ to, nav, ...rest }: Omit<LinkProps, 'to'> & { to: string; nav?: boolean }) {
+  const { href } = useApp();
+  return nav ? <NavLink to={href(to)} {...(rest as object)} /> : <Link to={href(to)} {...rest} />;
+}
+
 export const Logo = ({ sub }: { sub?: string }) => (
-  <Link to="/" className="logo" aria-label="StepFix home">
+  <L to="/" className="logo" aria-label="StepFix home">
     <img src="/logo.png" alt="" width={38} height={38} />
     <span><b>StepFix</b>{sub ? <small>{sub}</small> : null}</span>
-  </Link>
+  </L>
 );
 
 /** A phone with a real screen from the app inside it. */
@@ -145,7 +152,7 @@ export function Roads() {
 }
 
 export function Header() {
-  const { t, toggleLang, theme, toggleTheme } = useApp();
+  const { t, lang, other, theme, toggleTheme } = useApp();
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const { pathname } = useLocation();
@@ -156,14 +163,14 @@ export function Header() {
     return () => window.removeEventListener('scroll', on);
   }, []);
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [open]);
-  const partner = pathname.startsWith('/partner');
+  const partner = baseOf(pathname).startsWith('/partner');
   const links = (
     <>
-      <Link to="/#services">{t.nav.services}</Link>
-      <Link to="/#how">{t.nav.how}</Link>
-      <NavLink to="/partner">{t.nav.partner}</NavLink>
-      <NavLink to="/about">{t.nav.about}</NavLink>
-      <NavLink to="/support">{t.nav.support}</NavLink>
+      <L to="/#services">{t.nav.services}</L>
+      <L to="/#how">{t.nav.how}</L>
+      <L nav to="/partner">{t.nav.partner}</L>
+      <L nav to="/about">{t.nav.about}</L>
+      <L nav to="/support">{t.nav.support}</L>
     </>
   );
   return (
@@ -172,16 +179,16 @@ export function Header() {
         <Logo />
         <nav className="links" aria-label="Main">{links}</nav>
         <div className="tools">
-          <button className="chip" onClick={toggleLang} lang={t.nav.lang === 'English' ? 'en' : 'hi'}>{t.nav.lang}</button>
+          <Link className="chip" to={other} lang={lang === 'en' ? 'hi' : 'en'} hrefLang={lang === 'en' ? 'hi' : 'en'}>{t.nav.lang}</Link>
           <button className="icon-btn" onClick={toggleTheme} aria-label={t.nav.theme} title={t.nav.theme}>{theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
-          <Link className="btn lime sm hide-s" to={partner ? '/partner#get-partner' : '/#get'}>{t.nav.get}</Link>
+          <L className="btn lime sm hide-s" to={partner ? '/partner#get-partner' : '/#get'}>{t.nav.get}</L>
           <button className="icon-btn show-s" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? t.nav.close : t.nav.menu}>{open ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
       </div>
       {open ? (
         <nav className="sheet" aria-label="Menu" onClick={() => setOpen(false)}>
           {links}
-          <Link className="btn lime" to={partner ? '/partner#get-partner' : '/#get'}>{t.nav.get}<ArrowRight size={18} /></Link>
+          <L className="btn lime" to={partner ? '/partner#get-partner' : '/#get'}>{t.nav.get}<ArrowRight size={18} /></L>
         </nav>
       ) : null}
     </header>
@@ -199,9 +206,9 @@ export function Footer() {
             <p>{t.footer.line}</p>
             {SITE.cities.length ? <p className="faint">{SITE.cities.join(' · ')}</p> : null}
           </div>
-          <div><h3>{t.footer.product}</h3><Link to="/#services">{t.nav.services}</Link><Link to="/#how">{t.nav.how}</Link><Link to="/partner">{t.nav.partner}</Link></div>
-          <div><h3>{t.footer.company}</h3><Link to="/about">{t.nav.about}</Link><Link to="/support">{t.nav.support}</Link></div>
-          <div><h3>{t.footer.legal}</h3><Link to="/terms">{t.footer.terms}</Link><Link to="/privacy">{t.footer.privacy}</Link><Link to="/delete-account">{t.footer.del}</Link></div>
+          <div><h3>{t.nav.services}</h3>{SERVICES.map((s) => <L key={s.id} to={servicePath(s.id)}>{t.services.items[s.id].name}</L>)}</div>
+          <div><h3>{t.footer.company}</h3><L to="/#how">{t.nav.how}</L><L to="/partner">{t.nav.partner}</L><L to="/about">{t.nav.about}</L><L to="/support">{t.nav.support}</L></div>
+          <div><h3>{t.footer.legal}</h3><L to="/terms">{t.footer.terms}</L><L to="/privacy">{t.footer.privacy}</L><L to="/delete-account">{t.footer.del}</L></div>
         </div>
         <div className="foot-end">
           <span>© {new Date().getFullYear()} {SITE.company}. {t.footer.rights}</span>
