@@ -7,5 +7,5 @@
   "background_color": "#0B0F14",
   "theme_color": "#0B0F14",
   "lang": "en-IN",
-  "icons": [{ "src": "/logo.png", "sizes": "256x256", "type": "image/png" }]
+  "icons": [{ "src": "/logo.png", "sizes": "512x512", "type": "image/png" }]
 }
