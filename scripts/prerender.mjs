@@ -4,6 +4,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildPolicy, headersFile, securityTxt, withPolicy } from './security.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { render, PAGES, SITE, abs, llmsFull, llmsTxt, localize, markdownFiles, schemaFor } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href);
@@ -53,8 +54,13 @@ const html = (path, p) => {
   return template.replace('<html lang="en">', `<html lang="${locale[lang].slice(0, 2)}">`).replace(/<!--head-->[\s\S]*?<!--\/head-->/, head).replace('<!--app-->', render(path));
 };
 
-for (const p of PAGES) write(p.path === '/' ? 'index.html' : `${p.path}/index.html`, html(p.path, p));
-write('404.html', html('/404', null));
+// Every page is built first, then locked down: the security policy is worked out from the finished pages
+// (see security.mjs) and written into each one and into `_headers`.
+const built = [...PAGES.map((p) => [p.path === '/' ? 'index.html' : `${p.path}/index.html`, html(p.path, p)]), ['404.html', html('/404', null)]];
+const policy = buildPolicy(built.map(([, body]) => body), { formUrl: SITE.formUrl, gaId: SITE.gaId });
+for (const [file, body] of built) write(file, withPolicy(body, policy));
+write('_headers', headersFile(policy));
+if (SITE.email) write('.well-known/security.txt', securityTxt(SITE.email, SITE.url));
 
 // Plain-text copies for AI assistants.
 write('llms.txt', llmsTxt());

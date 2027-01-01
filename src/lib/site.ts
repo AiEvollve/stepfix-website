@@ -30,7 +30,7 @@ export const SITE = {
   googleVerification: clean(env.VITE_GOOGLE_SITE_VERIFICATION),
   bingVerification: clean(env.VITE_BING_SITE_VERIFICATION),
   /** Public profiles (comma separated links), used to tell search engines these pages belong to the same business. */
-  social: clean(env.VITE_SOCIAL_LINKS).split(',').map((c) => c.trim()).filter(Boolean),
+  social: clean(env.VITE_SOCIAL_LINKS).split(',').map((c) => c.trim()).filter((c) => /^https:\/\//i.test(c)), // https links only
 };
 
 export type ServiceId = 'plumber' | 'electrician' | 'car_mechanic' | 'washroom_cleaner';
