@@ -33,7 +33,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'delete', LegalDoc> = {
       ]],
       ['For service professionals', [
         'You must verify your identity before accepting jobs, by sending a photo of a government ID and a selfie for our team to check.',
-        `StepFix keeps a commission of ${SITE.commissionPct}% of each bill. The rest is your earning.`,
+        `StepFix keeps a platform fee of ${SITE.commissionPct}% of each bill. The rest is your earning.`,
         'You choose when to be online and which jobs to accept. Treat customers and their homes with respect.',
         'Accounts can be paused or closed for fraud, unsafe behaviour or repeated poor ratings.',
       ]],
@@ -100,7 +100,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'delete', LegalDoc> = {
       ]],
       ['Service professionals', [
         'Open the StepFix Partner app, go to Profile, then Help, and ask for your account to be deleted.',
-        'Any amount owed to you is paid out, and any commission you owe is settled, before the account is closed.',
+        'Any amount owed to you is paid out, and any platform fee you owe is settled, before the account is closed.',
       ]],
       ['Cannot open the app?', [
         hasSupport() ? `${contact} Send the request from, or mention, the mobile number of the account so we can confirm it is yours.` : 'Contact us through Help in the app from any device signed in with your mobile number.',

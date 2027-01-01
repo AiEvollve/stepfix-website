@@ -76,7 +76,7 @@ const en = {
       kicker: 'Why partners like it', title: 'A fair deal for skilled work',
       items: [
         { t: 'Jobs find you', d: 'Requests from customers near you arrive on your phone with a loud alert, even when the app is closed.' },
-        { t: `Keep ${keep}% of the bill`, d: `StepFix takes a ${SITE.commissionPct}% commission. Everything else is yours, and every rupee is listed in your earnings.` },
+        { t: `Keep ${keep}% of the bill`, d: `The StepFix platform fee is ${SITE.commissionPct}%. Everything else is yours, and every rupee is listed in your earnings.` },
         { t: 'Work when you want', d: 'Switch online to receive jobs and offline when you are done for the day. No targets, no fixed shifts.' },
         { t: 'Know the job before you go', d: 'See the service, the customer\u2019s problem report, the distance and the visit charge before you accept.' },
         { t: 'Road directions built in', d: 'Turn-by-turn route to the customer, with landmarks and signals, right inside the app.' },
@@ -95,7 +95,7 @@ const en = {
     need: { title: 'What you need', items: ['A smartphone with internet', 'One government ID: Aadhaar, PAN, driving licence or voter ID', 'Your own tools for the work you do', 'A UPI ID for payouts'] },
     faq: [
       { q: 'Is there a joining fee?', a: 'No. Downloading the app and joining is free.' },
-      { q: 'How do I get paid?', a: 'When the customer pays in cash, you keep the cash and the commission is adjusted in your wallet. When they pay online, your share is paid out to your UPI ID. The app shows every job and payout.' },
+      { q: 'How do I get paid?', a: 'When the customer pays in cash, you keep the cash and the platform fee is adjusted in your wallet. When they pay online, your share is paid out to your UPI ID. The app shows every job and payout.' },
       { q: 'Why do you check my ID?', a: 'Customers let you into their homes, so they need to know who is coming. Our team compares your ID with your selfie. The ID photo is deleted once the check is done, and only the last four characters of the ID number are kept.' },
       { q: 'Can I refuse a job?', a: 'Yes. You see the details first and accept only the jobs you want.' },
       { q: 'Will I get alerts when the app is closed?', a: 'Yes. While you are online, a new job rings loudly even if the app is closed or the screen is off.' },
@@ -221,7 +221,7 @@ const hi: Copy = {
       kicker: 'पार्टनर को क्यों पसंद है', title: 'हुनर के काम का सही दाम',
       items: [
         { t: 'काम खुद आपके पास आता है', d: 'पास के ग्राहकों की रिक्वेस्ट तेज़ आवाज़ के साथ फोन पर आती है, ऐप बंद हो तब भी।' },
-        { t: `बिल का ${keep}% आपका`, d: `StepFix ${SITE.commissionPct}% कमीशन लेता है। बाकी सब आपका, और हर रुपया आपकी कमाई में लिखा होता है।` },
+        { t: `बिल का ${keep}% आपका`, d: `StepFix का प्लेटफ़ॉर्म शुल्क ${SITE.commissionPct}% है। बाकी सब आपका, और हर रुपया आपकी कमाई में लिखा होता है।` },
         { t: 'जब चाहें काम करें', d: 'काम लेने के लिए ऑनलाइन हों और दिन खत्म होने पर ऑफलाइन। कोई टारगेट नहीं, कोई तय शिफ्ट नहीं।' },
         { t: 'जाने से पहले काम जानिए', d: 'स्वीकार करने से पहले सेवा, ग्राहक की समस्या रिपोर्ट, दूरी और विज़िट चार्ज देखिए।' },
         { t: 'रास्ता ऐप में ही', d: 'ग्राहक तक मोड़-दर-मोड़ रास्ता, लैंडमार्क और सिग्नल के साथ, ऐप के अंदर।' },
@@ -240,7 +240,7 @@ const hi: Copy = {
     need: { title: 'क्या चाहिए', items: ['इंटरनेट वाला स्मार्टफोन', 'कोई एक सरकारी ID: आधार, PAN, ड्राइविंग लाइसेंस या वोटर ID', 'अपने काम के औज़ार', 'भुगतान के लिए UPI ID'] },
     faq: [
       { q: 'क्या जुड़ने का कोई शुल्क है?', a: 'नहीं। ऐप डाउनलोड करना और जुड़ना मुफ़्त है।' },
-      { q: 'भुगतान कैसे मिलता है?', a: 'ग्राहक नकद दे तो नकद आपके पास रहता है और कमीशन आपके वॉलेट में समायोजित होता है। ऑनलाइन भुगतान पर आपका हिस्सा आपके UPI ID पर भेजा जाता है। ऐप में हर काम और भुगतान दिखता है।' },
+      { q: 'भुगतान कैसे मिलता है?', a: 'ग्राहक नकद दे तो नकद आपके पास रहता है और प्लेटफ़ॉर्म शुल्क आपके वॉलेट में समायोजित होता है। ऑनलाइन भुगतान पर आपका हिस्सा आपके UPI ID पर भेजा जाता है। ऐप में हर काम और भुगतान दिखता है।' },
       { q: 'ID की जाँच क्यों?', a: 'ग्राहक आपको अपने घर में आने देते हैं, इसलिए उन्हें पता होना चाहिए कौन आ रहा है। हमारी टीम आपकी ID को आपकी सेल्फ़ी से मिलाती है। जाँच पूरी होते ही ID की फ़ोटो हटा दी जाती है, और ID नंबर के सिर्फ आख़िरी चार अक्षर रखे जाते हैं।' },
       { q: 'क्या मैं काम मना कर सकता हूँ?', a: 'हाँ। आप पहले जानकारी देखते हैं और सिर्फ वही काम लेते हैं जो आप चाहते हैं।' },
       { q: 'क्या ऐप बंद होने पर भी अलर्ट आएगा?', a: 'हाँ। ऑनलाइन रहते हुए नया काम तेज़ आवाज़ में बजता है, ऐप बंद हो या स्क्रीन बंद हो तब भी।' },

@@ -134,7 +134,7 @@ const facts = () => list([
   `**Languages:** ${LANGUAGES.length} Indian languages (${LANGUAGES.join(', ')}).`,
   `**Where:** ${SITE.cities.length ? SITE.cities.join(', ') : 'opening area by area in India; the app shows whether professionals are available nearby'}.`,
   `**Apps:** StepFix (for customers) and StepFix Partner (for service professionals), on Android and iPhone.`,
-  `**For professionals:** joining is free, partners choose their own hours and keep ${keep}% of every bill (StepFix commission is ${SITE.commissionPct}%).`,
+  `**For professionals:** joining is free, partners choose their own hours and keep ${keep}% of every bill (the StepFix platform fee is ${SITE.commissionPct}%).`,
 ]);
 
 const serviceMd = (id: ServiceId) => {
